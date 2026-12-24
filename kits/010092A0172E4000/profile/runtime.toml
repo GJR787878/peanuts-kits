@@ -23,10 +23,7 @@ fps_limit_max = 120
 fps_limit_min = 0
 fps_target = 60
 fps_modes = [
-    20,
     30,
-    40,
-    45,
     60,
     90,
     120,

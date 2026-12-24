@@ -11,13 +11,13 @@ Played on a phone: boot, the seven intro movies, the title screen and gameplay w
 - **Memory:** `mem_used 0x6800000` is required. Without it `SetHeapSize` fails and the game crashes at its first allocation (0.03 GB heap). With it the run reached gameplay at a footprint of about 1.4–1.5 GiB. `mem_reserve 0x100000000`, `mem_alias 0x10000000`, `mem_stack 0x10000000`, `app_pool 0xCD500000` and `address_space 39` are the survey values; the heap check has not run.
 - **Shaders:** `resources/nvn_shader_cache` (`NVNC`) holds 3,225 serialized GLSLC outputs; the split found 3,393 unique shaders (1,759 pixel, 1,616 vertex, 6 compute, 5 domain, 5 hull, 2 geometry) and 3,217 variant pairs. Two more compute shaders, `03749598c3c656f4` (local 256, shared 0) and `2b17c56bc893e2b0` (local 256, shared 2320), were captured from the phone with `DM_NVN_SHDUMP` at the title screen and are the `/nvn_shdump/` rows of `shader_map.tsv`. Without them the title screen stayed black with `shader ... (program stage 0) is not in the shader library` errors; with them the title/menu and gameplay render correctly (3,395 shaders in all, 3,393 passing `spirv-val`, 4,382 modules in the Vulkan library). The two geometry shaders fail `spirv-val` on a `ViewportIndex` decoration without its capability (the same known issue as DOA Xtreme 3 Scarlet).
 - **Movies:** all seven intro movies decode every frame (150/150, 481/481, 325/325, 223, 108, 66 and 71 frames out). The decoder logs one VP9 `Corrupt frame detected` on the first movie's end-of-stream packet (576000 bytes); sound and picture otherwise play. The streams declare no colour space, so the host reports `nv12-colorspace 1` (BT.601 limited).
-- **Frame rate:** `present_interval display`, `fps_limit 60`, `fps_limit_min 20`, `fps_limit_max 120`, `fps_modes 20,30,40,45,60,90,120`, `fps_limit_present 1`. Only the 60 cap was played (p50 16.67 ms in its 300-frame windows); the other caps are offered as experimental and untested.
+- **Frame rate:** `present_interval display`, `fps_limit 60`, `fps_modes 60`. 60 is the only cap offered and the only one measured (p50 16.67 ms in its 300-frame windows; a second 904 s run with live cap switches also covered gameplay). Cathode's simulation is time-based (clocks and delta time), not frame-counted, and the Switch build's own present interval 2 is only its 30 fps presentation: the host limiter at 60 presents 60 frames a second while the game steps by elapsed time, so 60 keeps normal speed.
 
 ## Tested on
 
 | Device | Driver | Result |
 |---|---|---|
-| OPPO Pad 4 Pro (OPPO OPD2409), Snapdragon 8 Elite, Adreno 830v1, 15.1 GiB RAM, Android 17 (SDK 37) | Turnip_Gen8_V39-patched (`Mesa 27.0.0-devel (git-2648b2059f)`, Vulkan 1.4.367, driver ID 18) | boots through the intro and title screen into gameplay, about 60 fps at the 60 cap over a 196 s run; no crash, no `[RED]` shader/pipeline error, picture right |
+| OPPO Pad 4 Pro (OPPO OPD2409), Snapdragon 8 Elite, Adreno 830v1, 15.1 GiB RAM, Android 17 (SDK 37) | Turnip_Gen8_V39-patched (`Mesa 27.0.0-devel (git-2648b2059f)`, Vulkan 1.4.367, driver ID 18) | boots through the intro and title screen into gameplay, 60.0 fps at the 60 cap over a 196 s run and a 904 s run with cap switches; normal speed; no crash, no `[RED]` shader/pipeline error, picture right |
 | OPPO Pad 4 Pro (OPPO OPD2409), Adreno 830v1, Android 17 | Qualcomm system driver | not run |
 
 ## Builds
@@ -28,7 +28,6 @@ Played on a phone: boot, the seven intro movies, the title screen and gameplay w
 
 ## Open
 
-- **Frame rate:** caps other than 60 were not measured; every cap is experimental (`fps_limit_present 1`), and game speed per cap was not checked.
 - **Memory:** `mem_reserve`, `mem_alias` and `app_pool` are survey values; the heap check has not run. `mem_used` is fixed for the heap load.
 - **Movies:** the first movie's end-of-stream packet logs one VP9 decode error; it does not stop playback, but the host still decodes that packet.
 - **Shaders:** the two geometry shaders fail `spirv-val` on the `ViewportIndex` capability (known issue); `shader_seen.tsv` was not built and late-game variants were not exercised.

@@ -26,7 +26,7 @@ shader_note	Alien: Isolation shaders
 mem_used	0x6800000
 
 # ---- Frame rate ----
-# Cathode's simulation is time-based (clocks and delta time), not frame-counted, so a display-pacing cap changes how often a frame is presented without changing game speed. The Switch build asks present interval 2 (its 30 fps presentation); the host limiter at 60 holds 60.0 fps with normal speed. Only 60 was measured and is offered.
+# Cathode's simulation is time-based (clocks and delta time), not frame-counted, so a display-pacing cap changes how often a frame is presented without changing game speed. The game sets present interval 1 (60 fps) at boot; the 60 cap holds 60.0 fps with normal speed. Only 60 was measured and is offered.
 present_interval	display
 fps_limit	60
 fps_modes	60

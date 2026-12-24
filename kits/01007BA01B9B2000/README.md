@@ -18,7 +18,7 @@ Surveyed, split, packed and played on the phone. No engine change, no memory wri
   - The session report of the 826 s run: **76.3 fps average, 1 % low 29.2 fps, 72 stutters, 7.15 W average, 1.60 Wh used, SoC peak 103 °C**; the average and the low mix the five caps and the loads.
   - **Game speed per cap was not measured** with a clock or an idle animation, which is why every cap is experimental.
   - The cap changes are in the log (`main: frame limit 90 fps`, …) around frames 28,800 (90), 42,300 (60), 52,700 (45) and 57,150 (30).
-- **Selected shader set not included:** the full split's `shader_map.tsv` is 58 MB and 276,367 shaders, over the 10 MB/200,000-row limit, so the provisional 703-key `shader_seen.tsv` is omitted with it; the run above used the full 276,367-shader library from the fork's split.
+- **Selected shader set:** `shaders/base/shader_seen.tsv` carries the provisional 703 keys seen in play. The full split's `shader_map.tsv` is 58.1 MB (276,367 shaders), over the repo's 32 MiB per-file policy limit (`scripts/policy.py`), so it is not in this PR; it stays in the fork's split. The run above used the full 276,367-shader library.
 
 ## Tested on
 
@@ -41,7 +41,7 @@ The base game alone (v0) is listed in the package but was not surveyed.
 - RomFS is 1.63 GB over 4,168 files, all under `Data/`: 3,855 UnityFS `.bundle` files under `Data/StreamingAssets/aa/Switch` (Addressables), plus the player's serialized files (`globalgamemanagers`, `resources.assets`, `sharedassets0.assets`, `level0`) and `Data/Managed/Metadata/global-metadata.dat`.
 - The split reads the bundles and the player's serialized files with `unityfs.py` and finds **276,367 stage shaders** (138,129 vertex, 138,133 pixel, 9 geometry, 96 compute; 276,356 in `Data/`, 11 in `main`), with 138,045 vertex–pixel variation pairs, 96 compute answers and 3 single-stage vertex covers (`pso_pairs.tsv`). All 276,367 translated (283,797 modules, 1,255.3 MB library, 4,026.4 MB of SPIR-V before compression); the phone built and ran the full library.
 - Fast Prepare: `shader_files.tsv` comes from one full split with `DM_SPLIT_FILES` — **163 of the 4,168 files** hold shaders. The full split took about 2 minutes on this Linux machine; on the phone, 1 min 34 s.
-- **Selected shader set:** omitted with the 58 MB `shader_map.tsv` under the 10 MB/200,000-row limit; a provisional 703-key `shader_seen.tsv` and the full map stay in the fork's split for a future tables-store submission. The phone run used the full 276,367-shader library.
+- **Selected shader set:** `shaders/base/shader_seen.tsv` is included (703 provisional keys); the 58.1 MB `shader_map.tsv` cannot be added while the repo `scripts/policy.py` enforces a 32 MiB per-file limit, so the full table stays in the fork's split and the phone run used the full 276,367-shader library. See the PR comment for options.
 
 ## Memory
 
@@ -50,7 +50,7 @@ The base game alone (v0) is listed in the package but was not surveyed.
 
 ## Open
 
-- **The selected shader set** is not included because its full `shader_map.tsv` is 58 MB and over the 10 MB rule (see [Status](#status)); the profile uses the full shader library.
+- **The full `shader_map.tsv`** (58.1 MB) is not included because it exceeds the repo's 32 MiB file limit; `shader_seen.tsv` is included, and the profile currently uses the full shader library (see [Status](#status)).
 - **Game speed per cap was not measured** (no idle animation or clock compared across caps); every cap is experimental (`fps_limit_present 1`).
 - **The default gates** were not taken: the run had `baseline` 0 and logged `DM_VK_IMG_DEAD=0` and `DM_VK_TEX_LINGER_FRESH=0` (their defaults before epoch 2). `baseline` stays unset until a run with the newest epoch is checked.
 - **The memory keys** are the survey's guess (`mem_reserve`, `mem_alias`): the heap check has not run, and 2.04 GB is what the run mapped, not what the game asks for.

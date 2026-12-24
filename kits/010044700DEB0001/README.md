@@ -23,7 +23,7 @@ OPPO OPD2409 (Snapdragon 8 Elite, SM8750P, Adreno 830v1, 15.1 GiB RAM, Android 1
 ## Files and shaders
 
 - Program 1 base RomFS is about 0.80 GB, mostly videos; the roughly 7.15 GB data set is in add-on `010044700DEB1001` (`aoc/1`), and videos are in add-on `010044700DEB1009` (`aoc/9`). `zip_store` keeps `.bik` files stored. The full split was run with both add-on roots.
-- **114,881 shaders** were split: 71,153 vertex and 43,728 pixel, no compute. Sources: `game` 106,032, `ulc` 8,422, `main` 427. `shader_pairs.tsv` and `pso_pairs.tsv` have no variation pairs; `shader_facts.tsv` has no compute rows. `shader_files.tsv` lists the 14 add-on `.forge` files that hold shaders (all under `aoc/1`). `shader_map.tsv` (114,881 rows, 13.4 MB) is omitted from this PR under the 10 MB/200,000-row limit; the full split produces it.
+- **114,881 shaders** were split: 71,153 vertex and 43,728 pixel, no compute. Sources: `game` 106,032, `ulc` 8,422, `main` 427. `shader_pairs.tsv` and `pso_pairs.tsv` have no variation pairs; `shader_facts.tsv` has no compute rows. `shader_files.tsv` lists the 14 add-on `.forge` files that hold shaders (all under `aoc/1`). `shaders/base/shader_map.tsv` carries the full table (114,881 rows, 13.4 MB).
 - Rogue's `DataNX.forge` uses Scimitar forge v27 compression-block version 2 (32-bit chunk sizes); the reader and split handle both version 1 and version 2 LZO1X blocks, and `ssr_forge.py` scans the decompressed v27 containers for BNSH shader data.
 
 ## Frame rate and memory

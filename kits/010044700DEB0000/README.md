@@ -23,7 +23,7 @@ OPPO OPD2409 (Snapdragon 8 Elite, SM8750P, Adreno 830v1, 15.1 GiB RAM, Android 1
 ## Files and shaders
 
 - Base RomFS is about 10.95 GB, with 24 top-level `DataNX*.forge` archives plus `dlc_*` and `aoc/1` directories. The NUP also has add-on `010044700DEB1001` (Rogue's data, tagged `aoc/1`) and add-on `010044700DEB1009` (videos, `aoc/9`). The full split was run with both add-on roots so the map matches the collection's shared NUP layout.
-- **147,601 shaders** were split: 93,390 vertex and 54,211 pixel, no compute. Sources: `game` 138,853, `ulc` 8,422, `main` 326. `shader_pairs.tsv` and `pso_pairs.tsv` have no variation pairs; `shader_facts.tsv` has no compute rows. `shader_files.tsv` lists the 39 RomFS `.forge` files that hold shaders. `shader_map.tsv` (147,601 rows, 17.3 MB) is omitted from this PR under the 10 MB/200,000-row limit; the full split produces it.
+- **147,601 shaders** were split: 93,390 vertex and 54,211 pixel, no compute. Sources: `game` 138,853, `ulc` 8,422, `main` 326. `shader_pairs.tsv` and `pso_pairs.tsv` have no variation pairs; `shader_facts.tsv` has no compute rows. `shader_files.tsv` lists the 39 RomFS `.forge` files that hold shaders. `shaders/base/shader_map.tsv` carries the full table (147,601 rows, 17.3 MB).
 - `forge.py` reads header version 27 (`table` pointer at `+0x24`, 20-byte index rows, name stride `0xc0`, sizes already include the entry header), decodes LZO1X blocks through `liblzo2` when available, and supports compression-block version 2's 32-bit chunk sizes. `ssr_forge.py` scans v27 blobs for embedded BNSH shader containers.
 
 ## Frame rate and memory
